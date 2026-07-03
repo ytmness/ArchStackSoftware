@@ -37,6 +37,7 @@ pm2 delete archstack 2>/dev/null || true
 pm2 start deploy/ecosystem.config.cjs
 pm2 save
 
+bash deploy/reload-nginx.sh || echo "WARN: ejecuta sudo bash deploy/reload-nginx.sh"
 bash deploy/verify-deploy.sh
 
 echo "==> Deploy listo."

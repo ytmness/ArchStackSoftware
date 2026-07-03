@@ -30,5 +30,5 @@ elif [ ! -f .env ]; then
   echo "AVISO: edita $APP_DIR/.env con tus credenciales de Supabase."
 fi
 
-chmod +x deploy/deploy.sh deploy/prebuild.sh deploy/postbuild.sh deploy/fix-permissions.sh deploy/verify-deploy.sh
+chmod +x deploy/deploy.sh deploy/prebuild.sh deploy/postbuild.sh deploy/fix-permissions.sh deploy/verify-deploy.sh deploy/reload-nginx.sh
 bash deploy/deploy.sh

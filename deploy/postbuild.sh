@@ -25,4 +25,11 @@ pm2 start deploy/ecosystem.config.cjs
 pm2 save 2>/dev/null || true
 pm2 status | grep archstack || true
 
+if [ -f deploy/reload-nginx.sh ]; then
+  bash deploy/reload-nginx.sh || {
+    echo "WARN: no se pudo recargar nginx. Ejecuta manualmente:"
+    echo "      sudo bash deploy/reload-nginx.sh"
+  }
+fi
+
 bash deploy/verify-deploy.sh
