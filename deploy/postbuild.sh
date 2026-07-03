@@ -24,3 +24,5 @@ pm2 delete archstack 2>/dev/null || true
 pm2 start deploy/ecosystem.config.cjs
 pm2 save 2>/dev/null || true
 pm2 status | grep archstack || true
+
+bash deploy/verify-deploy.sh
