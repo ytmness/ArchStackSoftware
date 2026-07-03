@@ -15,8 +15,8 @@ if [ ! -d dist ]; then
   exit 1
 fi
 
-if ! grep -rq "facc15" dist/static 2>/dev/null; then
-  echo "WARN: no se detectó el color de acento amarillo en dist/static."
+if ! grep -rq "4ade80" dist/static 2>/dev/null; then
+  echo "WARN: no se detectó el color de acento verde en dist/static."
 fi
 
 echo "==> Postbuild: reinicio completo de PM2 (delete + start)..."

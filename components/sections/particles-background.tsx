@@ -50,7 +50,7 @@ export function ParticlesBackground() {
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(250,204,21,0.3)";
+        ctx.fillStyle = "rgba(74,222,128,0.3)";
         ctx.fill();
       });
 

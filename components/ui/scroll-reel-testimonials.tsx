@@ -70,7 +70,7 @@ function Featured({ src, alt }: { src: string; alt?: string }) {
         className="pointer-events-none absolute inset-0 z-[3] blur-[6px] mix-blend-overlay"
         style={{
           background:
-            "linear-gradient(220.99deg, rgba(250,204,21,0) 32%, rgb(250,204,21) 41%, rgb(253,224,71) 47%, rgba(234,179,8,0.57) 54%, rgba(234,179,8,0) 65%)",
+            "linear-gradient(220.99deg, rgba(74,222,128,0) 32%, rgb(74,222,128) 41%, rgb(134,239,172) 47%, rgba(34,197,94,0.57) 54%, rgba(34,197,94,0) 65%)",
         }}
       />
     </div>

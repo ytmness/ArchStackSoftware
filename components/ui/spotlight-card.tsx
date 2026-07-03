@@ -15,7 +15,7 @@ const glowColorMap: Record<GlowColor, { base: number; spread: number }> = {
   blue: { base: 220, spread: 120 },
   cyan: { base: 195, spread: 100 },
   purple: { base: 280, spread: 200 },
-  green: { base: 120, spread: 160 },
+  green: { base: 142, spread: 36 },
 };
 
 type GlowCardProps = {
@@ -29,7 +29,7 @@ type GlowCardProps = {
 export function GlowCard({
   children,
   className,
-  glowColor = "yellow",
+  glowColor = "green",
   width,
   height,
 }: GlowCardProps) {
