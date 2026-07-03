@@ -17,22 +17,44 @@ fail_wrong_app() {
   local snippet="$2"
   echo "ERROR: ${label} no sirve ArchStack."
   if echo "$snippet" | grep -qi "thrive formative\|coming-soon-page"; then
-    echo "       Detectado: Thrive Formative (puerto/nginx equivocado)."
+    echo "       Detectado: Thrive Formative."
+  fi
+  if echo "$snippet" | grep -qi "concretos\|estampados"; then
+    echo "       Detectado: concretosestampados.com (nginx default_server equivocado)."
     echo "       Ejecuta: sudo bash deploy/reload-nginx.sh"
   fi
-  echo "       Fragmento: ${snippet:0:220}"
+  echo "       Fragmento: ${snippet:0:240}"
   exit 1
+}
+
+assert_archstack_health() {
+  local label="$1"
+  local health="$2"
+  if [ -z "$health" ]; then
+    return 1
+  fi
+  if echo "$health" | grep -q '"service":"archstack"'; then
+    echo "==> ${label}: ${health}"
+    return 0
+  fi
+  fail_wrong_app "$label" "$health"
+}
+
+assert_archstack_page() {
+  local label="$1"
+  local html="$2"
+  if echo "$html" | grep -qi "archstack"; then
+    return 0
+  fi
+  fail_wrong_app "$label" "$html"
 }
 
 echo "==> Verificando ArchStack en ${BASE_URL}..."
 
 for attempt in 1 2 3 4 5; do
-  if HEALTH=$(curl -fsS -m 8 "${BASE_URL}/api/health" 2>/dev/null); then
-    if echo "$HEALTH" | grep -q '"service":"archstack"'; then
-      echo "==> PM2 OK: ${HEALTH}"
-      break
-    fi
-    fail_wrong_app "PM2 :${PORT}" "$HEALTH"
+  HEALTH=$(curl -fsS -m 8 "${BASE_URL}/api/health" 2>/dev/null || true)
+  if assert_archstack_health "PM2 :${PORT}" "$HEALTH" 2>/dev/null; then
+    break
   fi
   if [ "$attempt" -eq 5 ]; then
     echo "ERROR: ArchStack no respondió en ${BASE_URL}/api/health"
@@ -43,27 +65,23 @@ for attempt in 1 2 3 4 5; do
 done
 
 if ! command -v nginx >/dev/null 2>&1; then
-  echo "==> Nginx no instalado; verificación directa en :${PORT} suficiente."
   exit 0
 fi
 
-echo "==> Verificando nginx (puerto 80)..."
-nginx_ok=0
+echo "==> Verificando nginx (HTTP y HTTPS)..."
 for domain in "${NGINX_HOSTS[@]}"; do
-  HEALTH=$(curl -fsS -m 8 -H "Host: ${domain}" "http://127.0.0.1/api/health" 2>/dev/null || true)
-  if [ -z "$HEALTH" ]; then
-    continue
-  fi
-  if echo "$HEALTH" | grep -q '"service":"archstack"'; then
-    echo "==> Nginx OK (Host: ${domain}): ${HEALTH}"
-    nginx_ok=1
-    break
-  fi
-  HOME=$(curl -fsS -m 8 -H "Host: ${domain}" "http://127.0.0.1/" 2>/dev/null | head -c 300 || true)
-  fail_wrong_app "nginx Host ${domain}" "$HOME"
+  for scheme in http https; do
+    CURL_OPTS=(-fsS -m 8 -H "Host: ${domain}")
+    if [ "$scheme" = "https" ]; then
+      CURL_OPTS+=(-k)
+    fi
+    HEALTH=$(curl "${CURL_OPTS[@]}" "${scheme}://127.0.0.1/api/health" 2>/dev/null || true)
+    if [ -n "$HEALTH" ]; then
+      assert_archstack_health "nginx ${scheme} Host ${domain}" "$HEALTH"
+      PAGE=$(curl "${CURL_OPTS[@]}" "${scheme}://127.0.0.1/es" 2>/dev/null | head -c 500 || true)
+      assert_archstack_page "nginx ${scheme} /es Host ${domain}" "$PAGE"
+    fi
+  done
 done
 
-if [ "$nginx_ok" -eq 0 ]; then
-  echo "WARN: nginx no expone ArchStack en :80 para los dominios conocidos."
-  echo "      Ejecuta: sudo bash deploy/reload-nginx.sh"
-fi
+echo "==> Verificación nginx completada."
