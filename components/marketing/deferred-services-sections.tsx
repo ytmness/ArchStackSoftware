@@ -22,7 +22,7 @@ const ServicesHoverSlider = dynamic(
 
 const ArchitectureBuilder = dynamic(
   () =>
-    import("@/components/sections/architecture-builder").then(
+    import("@/components/marketing/architecture-builder").then(
       (m) => m.ArchitectureBuilder,
     ),
   { ssr: false },

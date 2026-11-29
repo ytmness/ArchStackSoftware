@@ -21,7 +21,7 @@ export default async function Image() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#f7f4ee",
+          backgroundColor: "#050505",
           fontFamily: "system-ui, sans-serif",
         }}
       >
@@ -38,17 +38,17 @@ export default async function Image() {
             style={{
               fontSize: 72,
               fontWeight: 600,
-              color: "#161616",
+              color: "#f5f7fa",
               marginBottom: 24,
               textAlign: "center",
             }}
           >
-            Arch<span style={{ color: "#0f7a4a" }}>Stack</span> Software
+            Arch<span style={{ color: "#3B82F6" }}>Stack</span> Software
           </div>
           <div
             style={{
               fontSize: 32,
-              color: "#6b6559",
+              color: "#a1a8b3",
               textAlign: "center",
               maxWidth: "800px",
             }}

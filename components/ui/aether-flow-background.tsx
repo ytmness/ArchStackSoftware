@@ -5,7 +5,7 @@ import { useReducedMotion } from "motion/react";
 import { useViewportAnimation } from "@/lib/hooks/use-viewport-animation";
 import { cn } from "@/lib/utils";
 
-const PARTICLE_COLOR = "rgba(74, 222, 128, 0.75)";
+const PARTICLE_COLOR = "rgba(96, 165, 250, 0.75)";
 const BG_COLOR = "#050505";
 
 type Particle = {
@@ -32,13 +32,13 @@ function createParticle(width: number, height: number): Particle {
 function StaticBackdrop() {
   return (
     <>
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_90%_70%_at_50%_-10%,rgba(74,222,128,0.18),transparent_60%)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_80%_80%,rgba(34,197,94,0.08),transparent_55%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_90%_70%_at_50%_-10%,rgba(59,130,246,0.12),transparent_60%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_80%_80%,rgba(37,99,235,0.08),transparent_55%)]" />
       <div
-        className="absolute inset-0 opacity-[0.35]"
+        className="absolute inset-0 opacity-[0.15]"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px)",
+            "linear-gradient(rgba(59,130,246,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.05) 1px, transparent 1px)",
           backgroundSize: "48px 48px",
         }}
       />
@@ -78,78 +78,70 @@ export function AetherFlowBackground() {
 
     let animationFrameId = 0;
     let particles: Particle[] = [];
-    const mouse = {
-      x: null as number | null,
-      y: null as number | null,
-      radius: isMobile ? 0 : 180,
-    };
-
-    const init = (width: number, height: number) => {
-      particles = [];
-      const density = Math.floor((height * width) / densityDivisor);
-      const count = Math.min(maxParticles, Math.max(12, density));
-      for (let i = 0; i < count; i++) {
-        particles.push(createParticle(width, height));
-      }
-    };
 
     const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const rect = container.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
-      canvas.width = Math.floor(rect.width * dpr);
-      canvas.height = Math.floor(rect.height * dpr);
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
       canvas.style.width = `${rect.width}px`;
       canvas.style.height = `${rect.height}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      init(rect.width, rect.height);
-      setCanvasReady(true);
+      ctx.scale(dpr, dpr);
+      return { width: rect.width, height: rect.height };
     };
 
-    const drawParticle = (p: Particle) => {
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-      ctx.fillStyle = p.color;
-      ctx.fill();
-    };
+    const { width, height } = resize();
+    const targetCount = Math.min(
+      Math.floor((width * height) / densityDivisor),
+      maxParticles,
+    );
 
-    const updateParticle = (p: Particle, width: number, height: number) => {
-      if (p.x > width || p.x < 0) p.directionX = -p.directionX;
-      if (p.y > height || p.y < 0) p.directionY = -p.directionY;
+    particles = Array.from({ length: targetCount }, () =>
+      createParticle(width, height),
+    );
 
-      if (!isCoarsePointer && mouse.x !== null && mouse.y !== null) {
-        const dx = mouse.x - p.x;
-        const dy = mouse.y - p.y;
-        const distance = Math.sqrt(dx * dx + dy * dy);
-        if (distance < mouse.radius + p.size) {
-          const forceX = dx / distance;
-          const forceY = dy / distance;
-          const force = (mouse.radius - distance) / mouse.radius;
-          p.x -= forceX * force * 5;
-          p.y -= forceY * force * 5;
-        }
+    setCanvasReady(true);
+
+    const updateParticles = (w: number, h: number) => {
+      for (const p of particles) {
+        p.x += p.directionX;
+        p.y += p.directionY;
+
+        if (p.x > w || p.x < 0) p.directionX *= -1;
+        if (p.y > h || p.y < 0) p.directionY *= -1;
+        p.x = Math.max(0, Math.min(p.x, w));
+        p.y = Math.max(0, Math.min(p.y, h));
       }
-
-      p.x += p.directionX;
-      p.y += p.directionY;
-      drawParticle(p);
     };
 
-    const connect = (width: number, height: number) => {
-      const threshold = (width / 7) * (height / 7);
+    const drawParticles = () => {
+      ctx.clearRect(0, 0, width, height);
+      for (const p of particles) {
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    };
 
-      for (let a = 0; a < particles.length; a++) {
-        for (let b = a + 1; b < particles.length; b++) {
-          const dx = particles[a].x - particles[b].x;
-          const dy = particles[a].y - particles[b].y;
-          const distance = dx * dx + dy * dy;
+    const connectParticles = (w: number, h: number) => {
+      const connectionThreshold = isMobile ? 90 : 140;
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
 
-          if (distance < threshold) {
-            const opacity = 1 - distance / 20000;
-            ctx.strokeStyle = `rgba(34, 197, 94, ${opacity * 0.9})`;
+          if (dist < connectionThreshold) {
+            const opacity = Math.min(
+              1 - dist / connectionThreshold,
+              isCoarsePointer ? 0.4 : 0.6,
+            );
+            ctx.strokeStyle = `rgba(37, 99, 235, ${opacity * 0.9})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
-            ctx.moveTo(particles[a].x, particles[a].y);
-            ctx.lineTo(particles[b].x, particles[b].y);
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
             ctx.stroke();
           }
         }
@@ -157,91 +149,61 @@ export function AetherFlowBackground() {
     };
 
     const animate = () => {
-      if (pausedRef.current) {
-        animationFrameId = requestAnimationFrame(animate);
-        return;
+      if (!pausedRef.current) {
+        const rect = canvas.getBoundingClientRect();
+        updateParticles(rect.width, rect.height);
+        drawParticles();
+        connectParticles(rect.width, rect.height);
       }
-
-      const rect = container.getBoundingClientRect();
-      const width = rect.width;
-      const height = rect.height;
-
-      ctx.fillStyle = BG_COLOR;
-      ctx.fillRect(0, 0, width, height);
-
-      for (const particle of particles) {
-        updateParticle(particle, width, height);
-      }
-      connect(width, height);
-
       animationFrameId = requestAnimationFrame(animate);
     };
 
-    const handleMouseMove = (event: MouseEvent) => {
-      if (isCoarsePointer) return;
-      const rect = container.getBoundingClientRect();
-      mouse.x = event.clientX - rect.left;
-      mouse.y = event.clientY - rect.top;
-    };
-
-    const handleMouseOut = () => {
-      mouse.x = null;
-      mouse.y = null;
-    };
-
-    resize();
     animate();
 
-    const ro = new ResizeObserver(resize);
-    ro.observe(container);
-    if (!isCoarsePointer) {
-      container.addEventListener("mousemove", handleMouseMove);
-      container.addEventListener("mouseleave", handleMouseOut);
-    }
+    const handleResize = () => {
+      const { width: w, height: h } = resize();
+      const newTargetCount = Math.min(
+        Math.floor((w * h) / densityDivisor),
+        maxParticles,
+      );
+
+      if (newTargetCount > particles.length) {
+        const toAdd = newTargetCount - particles.length;
+        particles.push(
+          ...Array.from({ length: toAdd }, () => createParticle(w, h)),
+        );
+      } else if (newTargetCount < particles.length) {
+        particles.length = newTargetCount;
+      }
+    };
+
+    window.addEventListener("resize", handleResize);
 
     return () => {
-      ro.disconnect();
-      if (!isCoarsePointer) {
-        container.removeEventListener("mousemove", handleMouseMove);
-        container.removeEventListener("mouseleave", handleMouseOut);
-      }
       cancelAnimationFrame(animationFrameId);
-      setCanvasReady(false);
+      window.removeEventListener("resize", handleResize);
     };
-  }, [reduce, shouldAnimate, ref]);
+  }, [reduce, shouldAnimate, isPaused, ref]);
 
-  if (reduce) {
+  if (reduce || !shouldAnimate) {
     return (
-      <div
-        ref={ref as React.RefObject<HTMLDivElement>}
-        className="pointer-events-none absolute inset-0 bg-bg"
-        aria-hidden
-      >
+      <div ref={ref as React.RefObject<HTMLDivElement>} className="relative h-full w-full">
         <StaticBackdrop />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_50%_40%,transparent_40%,rgba(5,5,5,0.85)_100%)]" />
       </div>
     );
   }
 
   return (
-    <div
-      ref={ref as React.RefObject<HTMLDivElement>}
-      className="pointer-events-none absolute inset-0 h-full w-full"
-      aria-hidden
-    >
-      <div className="absolute inset-0 bg-bg">
-        <StaticBackdrop />
-      </div>
-      {shouldAnimate && (
-        <canvas
-          ref={canvasRef}
-          className={cn(
-            "absolute inset-0 h-full w-full transition-opacity duration-700 ease-out",
-            canvasReady ? "opacity-100" : "opacity-0",
-          )}
-        />
-      )}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_50%_40%,transparent_40%,rgba(5,5,5,0.85)_100%)]" />
+    <div ref={ref as React.RefObject<HTMLDivElement>} className="relative h-full w-full">
+      <StaticBackdrop />
+      <canvas
+        ref={canvasRef}
+        className={cn(
+          "absolute inset-0 h-full w-full",
+          canvasReady ? "opacity-100" : "opacity-0",
+        )}
+        style={{ backgroundColor: BG_COLOR }}
+      />
     </div>
   );
 }

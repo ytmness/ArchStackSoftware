@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { isValidLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { getPublishedProjects } from "@/lib/supabase/queries/projects";
-import { MarketingHeroClean } from "@/components/marketing/hero-section-clean";
+import { MarketingHero } from "@/components/marketing/hero-section-animated";
 import { TrustStripSection } from "@/components/marketing/trust-strip-section";
 import { DeferredHomeSections } from "@/components/marketing/deferred-home-sections";
 import { Button } from "@/components/ui/button";
@@ -22,7 +22,7 @@ export default async function HomePage({ params }: Props) {
 
   return (
     <>
-      <MarketingHeroClean locale={raw} dict={dict} />
+      <MarketingHero locale={raw} dict={dict} />
 
       <DeferredHomeSections locale={raw} dict={dict} projects={projects} />
 
