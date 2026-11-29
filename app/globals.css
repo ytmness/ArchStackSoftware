@@ -379,8 +379,8 @@ body {
 }
 
 @keyframes loader-estroboscopico-cyan {
-  0%, 50%, 100% { fill: #86efac; }
-  25%, 75% { fill: #166534; }
+  0%, 50%, 100% { fill: #D1D5DB; }
+  25%, 75% { fill: #6B7280; }
 }
 
 @media (prefers-reduced-motion: reduce) {
