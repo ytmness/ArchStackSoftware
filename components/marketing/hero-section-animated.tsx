@@ -72,22 +72,9 @@ export function MarketingHero({ locale, dict }: MarketingHeroProps) {
         >
           <div className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/[0.15] px-4 py-1.5 backdrop-blur-sm">
             <Zap className="h-4 w-4 text-blue-400" aria-hidden />
-            <div className="h-5 overflow-hidden md:h-6">
-              <p className="sr-only">{dict.hero.eyebrow}</p>
-              {lightMotion ? (
-                <span className="text-xs font-medium uppercase tracking-[0.2em] text-blue-300 transition-opacity duration-500 md:text-sm">
-                  {dict.hero.eyebrow}
-                </span>
-              ) : (
-                <GooeyText
-                  texts={dict.hero.gooeyEyebrowTexts}
-                  morphTime={1.2}
-                  cooldownTime={0.35}
-                  paused={isPaused}
-                  textClassName="text-xs font-medium uppercase tracking-[0.2em] text-blue-300 md:text-sm"
-                />
-              )}
-            </div>
+            <span className="text-xs font-medium uppercase tracking-[0.2em] text-blue-300 md:text-sm">
+              {dict.hero.eyebrow}
+            </span>
           </div>
         </motion.div>
 
