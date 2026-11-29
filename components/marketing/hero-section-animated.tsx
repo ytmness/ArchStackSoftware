@@ -70,12 +70,12 @@ export function MarketingHero({ locale, dict }: MarketingHeroProps) {
           animate="visible"
           className="mb-6 flex justify-center md:mb-6"
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 backdrop-blur-sm">
-            <Zap className="h-4 w-4 text-primary" aria-hidden />
+          <div className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/[0.15] px-4 py-1.5 backdrop-blur-sm">
+            <Zap className="h-4 w-4 text-blue-400" aria-hidden />
             <div className="h-5 overflow-hidden md:h-6">
               <p className="sr-only">{dict.hero.eyebrow}</p>
               {lightMotion ? (
-                <span className="text-xs font-medium uppercase tracking-[0.2em] text-primary transition-opacity duration-500 md:text-sm">
+                <span className="text-xs font-medium uppercase tracking-[0.2em] text-blue-300 transition-opacity duration-500 md:text-sm">
                   {dict.hero.eyebrow}
                 </span>
               ) : (
@@ -84,7 +84,7 @@ export function MarketingHero({ locale, dict }: MarketingHeroProps) {
                   morphTime={1.2}
                   cooldownTime={0.35}
                   paused={isPaused}
-                  textClassName="text-xs font-medium uppercase tracking-[0.2em] text-primary md:text-sm"
+                  textClassName="text-xs font-medium uppercase tracking-[0.2em] text-blue-300 md:text-sm"
                 />
               )}
             </div>
