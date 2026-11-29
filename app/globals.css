@@ -161,7 +161,7 @@ body {
 .glow-border { box-shadow: var(--shadow-glow); }
 
 .text-gradient {
-  background: linear-gradient(135deg, #86efac, #22c55e);
+  background: linear-gradient(135deg, #9CA3AF, #6B7280);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
