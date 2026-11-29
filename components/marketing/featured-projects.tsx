@@ -1,11 +1,10 @@
 import Link from "next/link";
-import { ArrowRight, Image as ImageIcon } from "lucide-react";
 import type { PublicProject } from "@/lib/supabase/queries/projects";
 import type { Dictionary } from "@/content/dictionaries/es";
 import type { Locale } from "@/lib/i18n/config";
-import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/motion/reveal";
 import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
 
 export function FeaturedProjects({
   locale,
@@ -20,78 +19,50 @@ export function FeaturedProjects({
   const items = featured.length ? featured : projects.slice(0, 3);
 
   return (
-    <section className="border-t border-border py-20 md:py-28">
-      <Container>
+    <section className="py-20 md:py-28">
+      <div className="mx-auto w-full max-w-7xl px-5 md:px-8">
         <Reveal>
-          <div className="mb-12 flex items-end justify-between">
-            <div>
-              <p className="mb-3 text-sm font-medium uppercase tracking-wider text-primary">
-                {dict.projects.eyebrow}
-              </p>
-              <h2 className="font-serif text-3xl font-semibold md:text-4xl">
-                {dict.projects.title}
-              </h2>
-            </div>
-            <Link
-              href={`/${locale}/projects`}
-              className="hidden text-sm text-primary hover:text-accent-2 md:flex md:items-center md:gap-1"
-            >
-              {dict.common.viewAll}
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
+          <p className="mb-3 text-sm uppercase tracking-[0.22em] text-muted-foreground">
+            {dict.projects.eyebrow}
+          </p>
+          <h2 className="max-w-3xl text-4xl font-semibold tracking-tight md:text-5xl">
+            {dict.projects.title}
+          </h2>
         </Reveal>
 
-        <div className="grid gap-8 md:grid-cols-3">
+        <div className="mt-10 space-y-5">
           {items.map((project, i) => (
             <Reveal key={project.id} delay={i * 0.08}>
-              <Link
-                href={`/${locale}/projects/${project.slug}`}
-                className="group block"
-              >
-                <div className="mb-4 aspect-[16/10] overflow-hidden rounded-xl border border-border bg-surface-2">
-                  <div className="flex h-full w-full items-center justify-center text-muted-foreground/40">
-                    <ImageIcon className="h-12 w-12" strokeWidth={1.5} />
+              <Card className="bg-surface p-6 md:p-8">
+                <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+                  <div>
+                    <p className="text-sm text-primary">
+                      {project.metrics.primary}
+                    </p>
+                    <h3 className="mt-2 text-xl font-semibold md:text-2xl">
+                      {project.title}
+                    </h3>
+                    <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
+                      {project.excerpt}
+                    </p>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {project.stack.map((tech) => (
+                        <Badge key={tech}>{tech}</Badge>
+                      ))}
+                    </div>
                   </div>
-                  <div className="sr-only">
-                    Placeholder: screenshot real de {project.title} necesaria
-                  </div>
+                  <Link
+                    href={`/${locale}/projects/${project.slug}`}
+                    className="text-sm text-primary hover:underline"
+                  >
+                    {dict.projects.viewProject} →
+                  </Link>
                 </div>
-                <div>
-                  <p className="text-xs font-medium uppercase tracking-wider text-primary">
-                    {project.metrics.primary}
-                  </p>
-                  <h3 className="mt-2 font-semibold group-hover:text-primary">
-                    {project.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {project.excerpt}
-                  </p>
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    {project.stack.slice(0, 4).map((tech) => (
-                      <Badge key={tech} className="text-xs">
-                        {tech}
-                      </Badge>
-                    ))}
-                  </div>
-                </div>
-              </Link>
+              </Card>
             </Reveal>
           ))}
         </div>
-
-        <Reveal delay={0.3}>
-          <div className="mt-10 text-center md:hidden">
-            <Link
-              href={`/${locale}/projects`}
-              className="inline-flex items-center gap-1 text-sm text-primary hover:text-accent-2"
-            >
-              {dict.common.viewAll}
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </Reveal>
-      </Container>
+      </div>
     </section>
   );
 }

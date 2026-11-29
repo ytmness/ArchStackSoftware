@@ -1,6 +1,6 @@
 <svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
   <rect width="200" height="200" fill="#f7f4ee"/>
   <text x="100" y="110" font-family="system-ui, sans-serif" font-size="48" font-weight="600" fill="#161616" text-anchor="middle">
-    Arch<tspan fill="#0f7a4a">Stack</tspan>
+    Arch<tspan fill="#404040">Stack</tspan>
   </text>
 </svg>

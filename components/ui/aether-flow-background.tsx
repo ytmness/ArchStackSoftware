@@ -5,8 +5,8 @@ import { useReducedMotion } from "motion/react";
 import { useViewportAnimation } from "@/lib/hooks/use-viewport-animation";
 import { cn } from "@/lib/utils";
 
-const PARTICLE_COLOR = "rgba(74, 222, 128, 0.75)";
-const BG_COLOR = "#050505";
+const PARTICLE_COLOR = "rgba(64, 64, 64, 0.65)";
+const BG_COLOR = "transparent";
 
 type Particle = {
   x: number;
@@ -32,13 +32,13 @@ function createParticle(width: number, height: number): Particle {
 function StaticBackdrop() {
   return (
     <>
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_90%_70%_at_50%_-10%,rgba(74,222,128,0.18),transparent_60%)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_80%_80%,rgba(34,197,94,0.08),transparent_55%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_90%_70%_at_50%_-10%,rgba(0,0,0,0.04),transparent_60%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_80%_80%,rgba(0,0,0,0.02),transparent_55%)]" />
       <div
-        className="absolute inset-0 opacity-[0.35]"
+        className="absolute inset-0 opacity-[0.15]"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px)",
+            "linear-gradient(rgba(0,0,0,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.05) 1px, transparent 1px)",
           backgroundSize: "48px 48px",
         }}
       />
@@ -145,7 +145,7 @@ export function AetherFlowBackground() {
 
           if (distance < threshold) {
             const opacity = 1 - distance / 20000;
-            ctx.strokeStyle = `rgba(34, 197, 94, ${opacity * 0.9})`;
+            ctx.strokeStyle = `rgba(0, 0, 0, ${opacity * 0.25})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(particles[a].x, particles[a].y);
@@ -214,11 +214,10 @@ export function AetherFlowBackground() {
     return (
       <div
         ref={ref as React.RefObject<HTMLDivElement>}
-        className="pointer-events-none absolute inset-0 bg-bg"
+        className="pointer-events-none absolute inset-0"
         aria-hidden
       >
         <StaticBackdrop />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_50%_40%,transparent_40%,rgba(5,5,5,0.85)_100%)]" />
       </div>
     );
   }
@@ -229,7 +228,7 @@ export function AetherFlowBackground() {
       className="pointer-events-none absolute inset-0 h-full w-full"
       aria-hidden
     >
-      <div className="absolute inset-0 bg-bg">
+      <div className="absolute inset-0">
         <StaticBackdrop />
       </div>
       {shouldAnimate && (
@@ -241,7 +240,6 @@ export function AetherFlowBackground() {
           )}
         />
       )}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_50%_40%,transparent_40%,rgba(5,5,5,0.85)_100%)]" />
     </div>
   );
 }

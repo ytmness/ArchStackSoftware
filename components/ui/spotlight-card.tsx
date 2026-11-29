@@ -8,14 +8,14 @@ import {
 } from "react";
 import { cn } from "@/lib/utils";
 
-type GlowColor = "yellow" | "blue" | "purple" | "green" | "cyan";
+type GlowColor = "yellow" | "blue" | "purple" | "gray" | "cyan";
 
 const glowColorMap: Record<GlowColor, { base: number; spread: number }> = {
   yellow: { base: 48, spread: 36 },
   blue: { base: 220, spread: 120 },
   cyan: { base: 195, spread: 100 },
   purple: { base: 280, spread: 200 },
-  green: { base: 142, spread: 36 },
+  gray: { base: 0, spread: 0 },
 };
 
 type GlowCardProps = {
@@ -29,7 +29,7 @@ type GlowCardProps = {
 export function GlowCard({
   children,
   className,
-  glowColor = "green",
+  glowColor = "gray",
   width,
   height,
 }: GlowCardProps) {

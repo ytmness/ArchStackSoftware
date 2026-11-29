@@ -18,7 +18,7 @@ export const caseStudies: CaseStudy[] = [
       "Plataforma completa de boletería con códigos QR únicos, validación offline-first y dashboard de operaciones en tiempo real.",
     stack: ["Next.js", "Prisma", "PostgreSQL", "Stripe", "Supabase"],
     metric: "Sistema completo de boletería",
-    gradient: "from-green-500/20 via-green-600/10 to-transparent",
+    gradient: "from-gray-400/15 via-gray-500/8 to-transparent",
   },
   {
     id: "concretos-estampados",
@@ -29,7 +29,7 @@ export const caseStudies: CaseStudy[] = [
       "Sitio optimizado con catálogo visual, sin CMS pesado, enfocado en velocidad y conversión local.",
     stack: ["HTML/CSS/JS", "Tailwind", "Supabase"],
     metric: "Presencia digital local",
-    gradient: "from-violet-500/20 via-indigo-600/10 to-transparent",
+    gradient: "from-gray-500/15 via-gray-600/8 to-transparent",
   },
   {
     id: "thrive-formative",
@@ -40,6 +40,6 @@ export const caseStudies: CaseStudy[] = [
       "Plataforma de gestión clínica con reserva de citas, historiales y experiencia visual moderna.",
     stack: ["Next.js", "Supabase", "Three.js", "Framer Motion"],
     metric: "Plataforma clínica completa",
-    gradient: "from-emerald-500/20 via-teal-600/10 to-transparent",
+    gradient: "from-gray-400/15 via-gray-500/8 to-transparent",
   },
 ];

@@ -41,89 +41,89 @@ function buildFeatures(dict: Dictionary): Feature[] {
   const icons = [
     <Layers
       key="layers"
-      className="h-10 w-10 text-green-300 drop-shadow-[0_0_14px_rgba(74,222,128,0.9)]"
+      className="h-10 w-10 text-gray-700 drop-shadow-[0_0_8px_rgba(0,0,0,0.3)]"
     />,
     <Cpu
       key="cpu"
-      className="h-10 w-10 text-cyan-300 drop-shadow-[0_0_14px_rgba(34,211,238,0.9)]"
+      className="h-10 w-10 text-gray-600 drop-shadow-[0_0_8px_rgba(0,0,0,0.3)]"
     />,
     <Sparkles
       key="sparkles"
-      className="h-10 w-10 text-violet-300 drop-shadow-[0_0_16px_rgba(167,139,250,0.95)]"
+      className="h-10 w-10 text-gray-700 drop-shadow-[0_0_8px_rgba(0,0,0,0.3)]"
     />,
     <Rocket
       key="rocket"
-      className="h-10 w-10 text-amber-300 drop-shadow-[0_0_14px_rgba(251,191,36,0.9)]"
+      className="h-10 w-10 text-gray-600 drop-shadow-[0_0_8px_rgba(0,0,0,0.3)]"
     />,
     <Shield
       key="shield"
-      className="h-10 w-10 text-blue-300 drop-shadow-[0_0_14px_rgba(96,165,250,0.9)]"
+      className="h-10 w-10 text-gray-700 drop-shadow-[0_0_8px_rgba(0,0,0,0.3)]"
     />,
     <Workflow
       key="workflow"
-      className="h-10 w-10 text-teal-300 drop-shadow-[0_0_14px_rgba(45,212,191,0.9)]"
+      className="h-10 w-10 text-gray-600 drop-shadow-[0_0_8px_rgba(0,0,0,0.3)]"
     />,
   ];
   const palettes = [
     {
       colors: [
-        "hsl(142, 95%, 22%)",
-        "hsl(142, 100%, 52%)",
-        "hsl(140, 90%, 14%)",
-        "hsl(142, 100%, 68%)",
+        "hsl(0, 0%, 92%)",
+        "hsl(0, 0%, 85%)",
+        "hsl(0, 0%, 95%)",
+        "hsl(0, 0%, 88%)",
       ],
-      glow: "rgba(74, 222, 128, 0.45)",
-      ring: "rgba(74, 222, 128, 0.35)",
+      glow: "rgba(0, 0, 0, 0.08)",
+      ring: "rgba(0, 0, 0, 0.12)",
     },
     {
       colors: [
-        "hsl(195, 100%, 20%)",
-        "hsl(185, 100%, 48%)",
-        "hsl(205, 95%, 12%)",
-        "hsl(175, 100%, 62%)",
+        "hsl(0, 0%, 90%)",
+        "hsl(0, 0%, 83%)",
+        "hsl(0, 0%, 94%)",
+        "hsl(0, 0%, 86%)",
       ],
-      glow: "rgba(34, 211, 238, 0.42)",
-      ring: "rgba(34, 211, 238, 0.32)",
+      glow: "rgba(0, 0, 0, 0.09)",
+      ring: "rgba(0, 0, 0, 0.13)",
     },
     {
       colors: [
-        "hsl(270, 95%, 24%)",
-        "hsl(285, 100%, 58%)",
-        "hsl(255, 90%, 16%)",
-        "hsl(300, 100%, 72%)",
+        "hsl(0, 0%, 91%)",
+        "hsl(0, 0%, 84%)",
+        "hsl(0, 0%, 93%)",
+        "hsl(0, 0%, 87%)",
       ],
-      glow: "rgba(167, 139, 250, 0.5)",
-      ring: "rgba(192, 132, 252, 0.4)",
+      glow: "rgba(0, 0, 0, 0.1)",
+      ring: "rgba(0, 0, 0, 0.14)",
     },
     {
       colors: [
-        "hsl(32, 100%, 22%)",
-        "hsl(42, 100%, 52%)",
-        "hsl(25, 95%, 14%)",
-        "hsl(48, 100%, 65%)",
+        "hsl(0, 0%, 89%)",
+        "hsl(0, 0%, 82%)",
+        "hsl(0, 0%, 92%)",
+        "hsl(0, 0%, 85%)",
       ],
-      glow: "rgba(251, 191, 36, 0.4)",
-      ring: "rgba(251, 191, 36, 0.32)",
+      glow: "rgba(0, 0, 0, 0.08)",
+      ring: "rgba(0, 0, 0, 0.12)",
     },
     {
       colors: [
-        "hsl(220, 95%, 20%)",
-        "hsl(210, 100%, 48%)",
-        "hsl(235, 90%, 12%)",
-        "hsl(200, 100%, 68%)",
+        "hsl(0, 0%, 90%)",
+        "hsl(0, 0%, 83%)",
+        "hsl(0, 0%, 93%)",
+        "hsl(0, 0%, 86%)",
       ],
-      glow: "rgba(96, 165, 250, 0.42)",
-      ring: "rgba(59, 130, 246, 0.35)",
+      glow: "rgba(0, 0, 0, 0.09)",
+      ring: "rgba(0, 0, 0, 0.13)",
     },
     {
       colors: [
-        "hsl(185, 95%, 18%)",
-        "hsl(175, 100%, 46%)",
-        "hsl(195, 90%, 11%)",
-        "hsl(165, 100%, 62%)",
+        "hsl(0, 0%, 91%)",
+        "hsl(0, 0%, 84%)",
+        "hsl(0, 0%, 94%)",
+        "hsl(0, 0%, 87%)",
       ],
-      glow: "rgba(45, 212, 191, 0.4)",
-      ring: "rgba(45, 212, 191, 0.32)",
+      glow: "rgba(0, 0, 0, 0.1)",
+      ring: "rgba(0, 0, 0, 0.14)",
     },
   ];
 
