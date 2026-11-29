@@ -23,6 +23,9 @@ const sourceSerif = Source_Serif_4({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://archstacksoftware.com"
+  ),
   title: "ArchStack Software",
   description:
     "Arquitectura digital para empresas que escalan.",
@@ -32,7 +35,7 @@ export const metadata: Metadata = {
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#050505",
+  themeColor: "#f7f4ee",
 };
 
 export default async function RootLayout({

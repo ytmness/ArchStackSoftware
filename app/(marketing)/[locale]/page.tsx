@@ -12,6 +12,8 @@ import { Reveal } from "@/components/motion/reveal";
 
 type Props = { params: Promise<{ locale: string }> };
 
+export const revalidate = 60;
+
 export default async function HomePage({ params }: Props) {
   const { locale: raw } = await params;
   if (!isValidLocale(raw)) notFound();
