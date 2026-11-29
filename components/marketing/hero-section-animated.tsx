@@ -56,9 +56,9 @@ export function MarketingHero({ locale, dict }: MarketingHeroProps) {
   return (
     <section
       ref={ref as React.RefObject<HTMLElement>}
-      className="relative flex min-h-[92vh] w-full flex-col items-center justify-center overflow-hidden md:min-h-screen"
+      className="relative flex min-h-[92vh] w-full flex-col items-center justify-center overflow-hidden bg-white md:min-h-screen"
     >
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-0 z-0 opacity-40">
         <AetherFlowBackground />
       </div>
 
