@@ -36,8 +36,8 @@ export function HeroBlueprint() {
         <svg className="h-full w-full" xmlns="http://www.w3.org/2000/svg" aria-hidden>
           <defs>
             <radialGradient id="bpGlow" cx="50%" cy="45%" r="55%">
-              <stop offset="0%" stopColor="rgba(74,222,128,0.2)" />
-              <stop offset="100%" stopColor="rgba(74,222,128,0)" />
+              <stop offset="0%" stopColor="rgba(100,100,100,0.2)" />
+              <stop offset="100%" stopColor="rgba(100,100,100,0)" />
             </radialGradient>
           </defs>
           <rect width="100%" height="100%" fill="url(#bpGlow)" />
@@ -54,14 +54,14 @@ export function HeroBlueprint() {
                 cx={`${cx}%`}
                 cy={`${cy}%`}
                 r="5"
-                fill="rgba(74,222,128,0.6)"
+                fill="rgba(100,100,100,0.6)"
               />
               <circle
                 cx={`${cx}%`}
                 cy={`${cy}%`}
                 r="14"
                 fill="none"
-                stroke="rgba(74,222,128,0.2)"
+                stroke="rgba(100,100,100,0.2)"
                 strokeWidth="1"
               />
             </g>

@@ -128,7 +128,7 @@ function ScrollDevice({
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute -bottom-3 left-1/2 z-0 h-px w-[72%] -translate-x-1/2 bg-gradient-to-r from-transparent via-green-400/40 to-transparent md:-bottom-4"
+        className="pointer-events-none absolute -bottom-3 left-1/2 z-0 h-px w-[72%] -translate-x-1/2 bg-gradient-to-r from-transparent via-gray-400/30 to-transparent md:-bottom-4"
       />
     </div>
   );

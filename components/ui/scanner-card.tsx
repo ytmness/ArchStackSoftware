@@ -104,12 +104,12 @@ export function ScannerCard({
         className="card-wrapper relative h-full w-full overflow-hidden rounded-2xl"
       >
         <div
-          className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-br from-green-950/40 to-green-950/30"
+          className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-br from-gray-800/30 to-gray-900/20"
           aria-hidden
         />
 
         <div
-          className="card-ascii absolute inset-0 z-[1] overflow-hidden rounded-2xl border border-green-500/25 bg-[#020408]"
+          className="card-ascii absolute inset-0 z-[1] overflow-hidden rounded-2xl border border-gray-500/25 bg-[#1a1a1a]"
           style={{
             clipPath: "inset(0 calc(100% - var(--clip-left, 0%)) 0 0)",
           }}
@@ -118,13 +118,13 @@ export function ScannerCard({
             className="pointer-events-none absolute inset-0 z-[2] opacity-[0.07]"
             style={{
               backgroundImage:
-                "repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(74,222,128,0.35) 2px, rgba(74,222,128,0.35) 3px)",
+                "repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(100,100,100,0.25) 2px, rgba(100,100,100,0.25) 3px)",
             }}
             aria-hidden
           />
           <pre
             ref={preRef}
-            className="ascii-content absolute inset-0 m-0 h-full w-full overflow-hidden whitespace-pre p-0 font-mono text-green-300/85"
+            className="ascii-content absolute inset-0 m-0 h-full w-full overflow-hidden whitespace-pre p-0 font-mono text-gray-400/85"
             style={{
               fontSize: `${metrics.fontSize}px`,
               lineHeight: `${metrics.lineHeight}px`,
@@ -152,7 +152,7 @@ export function ScannerCard({
             draggable={false}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-bg/80 via-bg/10 to-transparent" />
-          <p className="absolute bottom-4 left-4 rounded-full border border-green-400/35 bg-bg/75 px-3 py-1 text-xs text-green-200 backdrop-blur-sm">
+          <p className="absolute bottom-4 left-4 rounded-full border border-gray-400/35 bg-bg/75 px-3 py-1 text-xs text-gray-300 backdrop-blur-sm">
             {label}
           </p>
         </div>

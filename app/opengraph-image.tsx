@@ -43,7 +43,7 @@ export default async function Image() {
               textAlign: "center",
             }}
           >
-            Arch<span style={{ color: "#0f7a4a" }}>Stack</span> Software
+            Arch<span style={{ color: "#404040" }}>Stack</span> Software
           </div>
           <div
             style={{
