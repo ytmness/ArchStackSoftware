@@ -109,6 +109,38 @@ export const dictionary = {
       "Each service is a layer of the stack. We work holistically or in modules depending on your stage.",
     pageTitle: "Services",
     pageDescription: "Product engineering, platform, frontend, AI, and infrastructure.",
+    list: [
+      {
+        title: "Product Engineering",
+        description: "Architecture and product aligned from day one. MVPs with technical rigor.",
+        icon: "📐",
+      },
+      {
+        title: "Platform & APIs",
+        description: "Robust backends, clear contracts, and observability for teams that need velocity.",
+        icon: "⚙️",
+      },
+      {
+        title: "Frontend Systems",
+        description: "Premium interfaces with real performance and accessibility.",
+        icon: "✨",
+      },
+      {
+        title: "AI Integration",
+        description: "AI as a system layer: copilots, classification, extraction, and workflows.",
+        icon: "🤖",
+      },
+      {
+        title: "Cloud & Infrastructure",
+        description: "Deployment, CI/CD, and observability ready for production.",
+        icon: "☁️",
+      },
+      {
+        title: "Technical Advisory",
+        description: "Architecture decisions with measurable impact. Audits and reviews.",
+        icon: "💡",
+      },
+    ],
   },
   projects: {
     eyebrow: "Projects",
@@ -131,6 +163,28 @@ export const dictionary = {
     description: "A clear process with measurable deliverables at every stage.",
     pageTitle: "Process",
     pageDescription: "How we take a project from discovery to scale.",
+    steps: [
+      {
+        phase: "Discover",
+        description: "Technical brief, use cases, and scope definition with real metrics.",
+      },
+      {
+        phase: "Design",
+        description: "Architecture, data models, and API contracts. Documented blueprint.",
+      },
+      {
+        phase: "Build",
+        description: "Iterative development, code reviews, and weekly demos.",
+      },
+      {
+        phase: "Launch",
+        description: "CI/CD, testing, and production deployment with safe rollback.",
+      },
+      {
+        phase: "Scale",
+        description: "Monitoring, optimization, and continuous system evolution.",
+      },
+    ],
   },
   contact: {
     eyebrow: "Contact",
@@ -317,6 +371,7 @@ export const dictionary = {
     locale: "Language",
     menuOpen: "Open menu",
     menuClose: "Close menu",
+    viewAll: "View all",
   },
   notFound: {
     title: "404",

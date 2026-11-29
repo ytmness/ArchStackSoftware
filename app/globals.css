@@ -2,15 +2,16 @@
 @plugin "tailwindcss-animate";
 
 :root {
-  --bg: #050505;
-  --surface: #0b0b0c;
-  --surface-2: #111214;
-  --line: #1a1c20;
-  --text: #f5f7fa;
-  --muted: #a1a8b3;
-  --accent: #4ade80;
-  --accent-2: #22c55e;
-  --primary-rgb: 74, 222, 128;
+  /* Workshop theme: light, warm, human */
+  --bg: #f7f4ee;
+  --surface: #ffffff;
+  --surface-2: #faf8f4;
+  --line: #e6e1d8;
+  --text: #161616;
+  --muted: #6b6559;
+  --accent: #0f7a4a;
+  --accent-2: #0a5a37;
+  --primary-rgb: 15, 122, 74;
 
   --background: var(--bg);
   --foreground: var(--text);
@@ -19,12 +20,12 @@
   --popover: var(--surface);
   --popover-foreground: var(--text);
   --primary: var(--accent);
-  --primary-foreground: #050505;
+  --primary-foreground: #ffffff;
   --secondary: var(--surface-2);
   --secondary-foreground: var(--text);
   --muted-foreground: var(--muted);
-  --accent-foreground: #050505;
-  --destructive: #ef4444;
+  --accent-foreground: #ffffff;
+  --destructive: #c73e1d;
   --border: var(--line);
   --input: var(--line);
   --ring: var(--accent);
@@ -34,9 +35,9 @@
   --radius-lg: 28px;
   --radius: 0.75rem;
 
-  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.25);
-  --shadow-glow: 0 0 0 1px rgba(74, 222, 128, 0.22),
-    0 12px 40px rgba(34, 197, 94, 0.14);
+  --shadow-soft: 0 2px 12px rgba(22, 22, 22, 0.08);
+  --shadow-glow: 0 0 0 1px rgba(15, 122, 74, 0.12),
+    0 4px 16px rgba(15, 122, 74, 0.08);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
@@ -71,6 +72,7 @@
   --color-ring: var(--ring);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-source-serif);
   --radius-sm: var(--radius-sm);
   --radius-md: var(--radius-md);
   --radius-lg: var(--radius-lg);

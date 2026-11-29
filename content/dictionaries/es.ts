@@ -109,6 +109,38 @@ export const dictionary = {
       "Cada servicio es una capa del stack. Trabajamos de forma integral o en módulos según tu etapa.",
     pageTitle: "Servicios",
     pageDescription: "Ingeniería de producto, plataforma, frontend, IA e infraestructura.",
+    list: [
+      {
+        title: "Ingeniería de producto",
+        description: "Arquitectura y producto alineados desde el día uno. MVPs con criterio técnico.",
+        icon: "📐",
+      },
+      {
+        title: "Plataforma y APIs",
+        description: "Backends robustos, contratos claros y observabilidad para equipos que necesitan velocidad.",
+        icon: "⚙️",
+      },
+      {
+        title: "Sistemas frontend",
+        description: "Interfaces premium con performance y accesibilidad reales.",
+        icon: "✨",
+      },
+      {
+        title: "Integración de IA",
+        description: "IA como capa del sistema: copilotos, clasificación, extracción y workflows.",
+        icon: "🤖",
+      },
+      {
+        title: "Cloud e infraestructura",
+        description: "Despliegue, CI/CD y observabilidad listos para producción.",
+        icon: "☁️",
+      },
+      {
+        title: "Asesoría técnica",
+        description: "Decisiones de arquitectura con impacto medible. Auditorías y revisiones.",
+        icon: "💡",
+      },
+    ],
   },
   projects: {
     eyebrow: "Proyectos",
@@ -131,6 +163,28 @@ export const dictionary = {
     description: "Un proceso claro con entregables medibles en cada etapa.",
     pageTitle: "Proceso",
     pageDescription: "Cómo llevamos un proyecto de discovery a escala.",
+    steps: [
+      {
+        phase: "Descubrir",
+        description: "Brief técnico, casos de uso y definición de alcance con métricas reales.",
+      },
+      {
+        phase: "Diseño",
+        description: "Arquitectura, modelos de datos y contratos de API. Blueprint documentado.",
+      },
+      {
+        phase: "Construcción",
+        description: "Desarrollo iterativo, revisiones de código y demos semanales.",
+      },
+      {
+        phase: "Lanzamiento",
+        description: "CI/CD, pruebas y despliegue a producción con rollback seguro.",
+      },
+      {
+        phase: "Escala",
+        description: "Monitoreo, optimización y evolución continua del sistema.",
+      },
+    ],
   },
   contact: {
     eyebrow: "Contacto",
@@ -317,6 +371,7 @@ export const dictionary = {
     locale: "Idioma",
     menuOpen: "Abrir menú",
     menuClose: "Cerrar menú",
+    viewAll: "Ver todos",
   },
   notFound: {
     title: "404",
