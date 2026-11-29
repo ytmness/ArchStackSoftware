@@ -6,22 +6,6 @@ import type { Locale } from "@/lib/i18n/config";
 import type { PublicProject } from "@/lib/supabase/queries/projects";
 import { LazySection } from "@/components/marketing/lazy-section";
 
-const Skills3DShowcase = dynamic(
-  () =>
-    import("@/components/marketing/skills-3d-showcase").then(
-      (m) => m.Skills3DShowcase,
-    ),
-  { ssr: false },
-);
-
-const ArchitectureBuilder = dynamic(
-  () =>
-    import("@/components/sections/architecture-builder").then(
-      (m) => m.ArchitectureBuilder,
-    ),
-  { ssr: false },
-);
-
 const FeaturedProjects = dynamic(
   () =>
     import("@/components/marketing/featured-projects").then(
@@ -30,18 +14,18 @@ const FeaturedProjects = dynamic(
   { ssr: false },
 );
 
-const ServicesHoverSlider = dynamic(
+const ServicesOverview = dynamic(
   () =>
-    import("@/components/marketing/services-hover-slider").then(
-      (m) => m.ServicesHoverSlider,
+    import("@/components/marketing/services-overview").then(
+      (m) => m.ServicesOverview,
     ),
   { ssr: false },
 );
 
-const Testimonials = dynamic(
+const ProcessOverview = dynamic(
   () =>
-    import("@/components/marketing/testimonials-section").then(
-      (m) => m.TestimonialsSection,
+    import("@/components/marketing/process-overview").then(
+      (m) => m.ProcessOverview,
     ),
   { ssr: false },
 );
@@ -59,20 +43,14 @@ export function DeferredHomeSections({
 }: DeferredHomeSectionsProps) {
   return (
     <>
-      <LazySection placeholderClassName="min-h-80">
-        <Skills3DShowcase dict={dict} />
-      </LazySection>
-      <LazySection placeholderClassName="min-h-96">
-        <ArchitectureBuilder dict={dict} />
-      </LazySection>
-      <LazySection placeholderClassName="min-h-72">
+      <LazySection placeholderClassName="min-h-[400px]">
         <FeaturedProjects locale={locale} dict={dict} projects={projects} />
       </LazySection>
-      <LazySection placeholderClassName="min-h-96">
-        <ServicesHoverSlider dict={dict} />
+      <LazySection placeholderClassName="min-h-[500px]">
+        <ServicesOverview locale={locale} dict={dict} />
       </LazySection>
-      <LazySection placeholderClassName="min-h-80">
-        <Testimonials dict={dict} />
+      <LazySection placeholderClassName="min-h-[400px]">
+        <ProcessOverview locale={locale} dict={dict} />
       </LazySection>
     </>
   );

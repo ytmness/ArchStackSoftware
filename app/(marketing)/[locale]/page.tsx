@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { isValidLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { getPublishedProjects } from "@/lib/supabase/queries/projects";
-import { MarketingHero } from "@/components/marketing/hero-section";
+import { MarketingHeroClean } from "@/components/marketing/hero-section-clean";
 import { TrustStripSection } from "@/components/marketing/trust-strip-section";
 import { DeferredHomeSections } from "@/components/marketing/deferred-home-sections";
 import { Button } from "@/components/ui/button";
@@ -20,20 +20,18 @@ export default async function HomePage({ params }: Props) {
 
   return (
     <>
-      <MarketingHero locale={raw} dict={dict} />
-
-      <TrustStripSection stackLabel={dict.stackTools.label} />
+      <MarketingHeroClean locale={raw} dict={dict} />
 
       <DeferredHomeSections locale={raw} dict={dict} projects={projects} />
 
-      <section className="border-t border-border py-16 md:py-20">
+      <section className="border-t border-border bg-surface-2 py-16 md:py-20">
         <Container>
           <Reveal>
-            <div className="rounded-3xl border border-border bg-surface p-8 text-center sm:p-10 md:p-12">
-              <h2 className="text-4xl font-semibold md:text-4xl">
+            <div className="mx-auto max-w-2xl text-center">
+              <h2 className="font-serif text-3xl font-semibold md:text-4xl">
                 {dict.contact.title}
               </h2>
-              <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
+              <p className="mx-auto mt-4 text-muted-foreground">
                 {dict.contact.description}
               </p>
               <Button asChild size="lg" className="mt-8">

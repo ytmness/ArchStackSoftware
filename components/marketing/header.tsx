@@ -14,7 +14,7 @@ const links = [
   { key: "services", href: "/services" },
   { key: "projects", href: "/projects" },
   { key: "process", href: "/process" },
-  { key: "blog", href: "/blog" },
+  // { key: "blog", href: "/blog" }, // Hidden until content exists
   { key: "contact", href: "/contact" },
 ] as const;
 
