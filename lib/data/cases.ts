@@ -10,36 +10,36 @@ export type CaseStudy = {
 
 export const caseStudies: CaseStudy[] = [
   {
-    id: "fintech-ops",
-    title: "Plataforma de operaciones fintech",
+    id: "somnus",
+    title: "Somnus — boletería y control de accesos",
     problem:
-      "Procesos manuales y múltiples herramientas desconectadas ralentizaban el onboarding de clientes.",
+      "Sistema de venta de boletos y control de accesos para eventos que requería QR seguros, validación en tiempo real y panel de operaciones.",
     result:
-      "Unificamos flujos en una sola plataforma con trazabilidad completa y reducción del 60% en tiempo de procesamiento.",
-    stack: ["Next.js", "NestJS", "Postgres", "Redis"],
-    metric: "-60% tiempo de procesamiento",
+      "Plataforma completa de boletería con códigos QR únicos, validación offline-first y dashboard de operaciones en tiempo real.",
+    stack: ["Next.js", "Prisma", "PostgreSQL", "Stripe", "Supabase"],
+    metric: "Sistema completo de boletería",
     gradient: "from-green-500/20 via-green-600/10 to-transparent",
   },
   {
-    id: "saas-analytics",
-    title: "Dashboard analítico SaaS",
+    id: "concretos-estampados",
+    title: "Concretos Estampados — presencia y catálogo",
     problem:
-      "Los clientes no podían visualizar métricas clave sin exportar datos a hojas de cálculo.",
+      "Negocio local en Monterrey sin presencia digital efectiva ni catálogo accesible para clientes.",
     result:
-      "Construimos un sistema de analytics en tiempo real con alertas automáticas y reportes programados.",
-    stack: ["React", "Fastify", "ClickHouse", "Tailwind"],
-    metric: "3x adopción de analytics",
+      "Sitio optimizado con catálogo visual, sin CMS pesado, enfocado en velocidad y conversión local.",
+    stack: ["HTML/CSS/JS", "Tailwind", "Supabase"],
+    metric: "Presencia digital local",
     gradient: "from-violet-500/20 via-indigo-600/10 to-transparent",
   },
   {
-    id: "ai-workflows",
-    title: "Automatización con IA",
+    id: "thrive-formative",
+    title: "Thrive Formative — clínica digital",
     problem:
-      "Equipos de soporte saturados con tickets repetitivos y clasificación manual.",
+      "Clínica que necesitaba sistema de citas, gestión de pacientes y flujos de onboarding digitales.",
     result:
-      "Implementamos un pipeline de clasificación y respuesta asistida que liberó 40% del tiempo del equipo.",
-    stack: ["Python", "OpenAI", "Postgres", "Next.js"],
-    metric: "40% menos tickets manuales",
+      "Plataforma de gestión clínica con reserva de citas, historiales y experiencia visual moderna.",
+    stack: ["Next.js", "Supabase", "Three.js", "Framer Motion"],
+    metric: "Plataforma clínica completa",
     gradient: "from-emerald-500/20 via-teal-600/10 to-transparent",
   },
 ];
