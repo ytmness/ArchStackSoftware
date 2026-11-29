@@ -41,7 +41,7 @@ function buildFeatures(dict: Dictionary): Feature[] {
   const icons = [
     <Layers
       key="layers"
-      className="h-10 w-10 text-green-300 drop-shadow-[0_0_14px_rgba(74,222,128,0.9)]"
+      className="h-10 w-10 text-blue-300 drop-shadow-[0_0_14px_rgba(96,165,250,0.9)]"
     />,
     <Cpu
       key="cpu"
@@ -67,13 +67,13 @@ function buildFeatures(dict: Dictionary): Feature[] {
   const palettes = [
     {
       colors: [
-        "hsl(142, 95%, 22%)",
-        "hsl(142, 100%, 52%)",
-        "hsl(140, 90%, 14%)",
-        "hsl(142, 100%, 68%)",
+        "hsl(217, 91%, 20%)",
+        "hsl(221, 83%, 53%)",
+        "hsl(224, 76%, 14%)",
+        "hsl(213, 97%, 68%)",
       ],
-      glow: "rgba(74, 222, 128, 0.45)",
-      ring: "rgba(74, 222, 128, 0.35)",
+      glow: "rgba(59, 130, 246, 0.45)",
+      ring: "rgba(37, 99, 235, 0.35)",
     },
     {
       colors: [

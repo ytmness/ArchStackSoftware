@@ -2,16 +2,16 @@
 @plugin "tailwindcss-animate";
 
 :root {
-  /* Workshop theme: light, warm, human */
-  --bg: #f7f4ee;
-  --surface: #ffffff;
-  --surface-2: #faf8f4;
-  --line: #e6e1d8;
-  --text: #161616;
-  --muted: #6b6559;
-  --accent: #0f7a4a;
-  --accent-2: #0a5a37;
-  --primary-rgb: 15, 122, 74;
+  /* Dark blue theme: architectural blueprint steel feel */
+  --bg: #050505;
+  --surface: #0b0b0c;
+  --surface-2: #111214;
+  --line: #1a1c20;
+  --text: #f5f7fa;
+  --muted: #a1a8b3;
+  --accent: #3B82F6;
+  --accent-2: #2563EB;
+  --primary-rgb: 59, 130, 246;
 
   --background: var(--bg);
   --foreground: var(--text);
@@ -20,12 +20,12 @@
   --popover: var(--surface);
   --popover-foreground: var(--text);
   --primary: var(--accent);
-  --primary-foreground: #ffffff;
+  --primary-foreground: #050505;
   --secondary: var(--surface-2);
   --secondary-foreground: var(--text);
   --muted-foreground: var(--muted);
-  --accent-foreground: #ffffff;
-  --destructive: #c73e1d;
+  --accent-foreground: #050505;
+  --destructive: #ef4444;
   --border: var(--line);
   --input: var(--line);
   --ring: var(--accent);
@@ -35,9 +35,9 @@
   --radius-lg: 28px;
   --radius: 0.75rem;
 
-  --shadow-soft: 0 2px 12px rgba(22, 22, 22, 0.08);
-  --shadow-glow: 0 0 0 1px rgba(15, 122, 74, 0.12),
-    0 4px 16px rgba(15, 122, 74, 0.08);
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.25);
+  --shadow-glow: 0 0 0 1px rgba(59, 130, 246, 0.22),
+    0 12px 40px rgba(37, 99, 235, 0.14);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
@@ -161,7 +161,7 @@ body {
 .glow-border { box-shadow: var(--shadow-glow); }
 
 .text-gradient {
-  background: linear-gradient(135deg, #86efac, #22c55e);
+  background: linear-gradient(135deg, #93C5FD, #3B82F6);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -379,8 +379,8 @@ body {
 }
 
 @keyframes loader-estroboscopico-cyan {
-  0%, 50%, 100% { fill: #86efac; }
-  25%, 75% { fill: #166534; }
+  0%, 50%, 100% { fill: #93C5FD; }
+  25%, 75% { fill: #2563EB; }
 }
 
 @media (prefers-reduced-motion: reduce) {
